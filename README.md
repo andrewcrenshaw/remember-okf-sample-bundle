@@ -1,0 +1,59 @@
+# remember — OKF v0.2 sample bundle (deletion semantics)
+
+A small, fixture-driven OKF v0.2 bundle emitted by the *remember* wiki compiler
+(Lexenne), published so the deletion-semantics conventions discussed on
+[knowledge-catalog #207](https://github.com/GoogleCloudPlatform/knowledge-catalog/issues/207)
+can be tested against real producer output rather than prose.
+
+## What this is, and is not
+
+- **Is:** the unedited output of our production emitter (private repo
+  `lexenne-remember`, compiler commit `523cbdd`) run over a fixture lesson,
+  two log write-claims, and one tombstone. Every byte under `bundle/` came out
+  of the compiler; nothing was hand-written.
+- **Is not:** an export of our live corpus. That is a larger artifact and
+  separate work. This bundle proves the emission path end to end, no more.
+
+## What is planted in it (expected findings)
+
+| case | where | expected reading |
+|---|---|---|
+| write-claim that landed | `bundle/log.md` → `okf-conformance-fixture-001` | resolves to the concept in `bundle/facts/` |
+| write-claim that never landed | `bundle/log.md` → `okf-conformance-never-landed-999` | `never_landed` — recorded, nothing behind it |
+| deliberate removal | `bundle/tombstones.md` | `presence: removed`, reason `curation`, successor named |
+| dangling lifecycle edges | concept frontmatter `supersedes` / `contested_by` targets | ordinary §6.1 tolerance — references, not assertions |
+
+Presence is sparse per the #207 convention: `removed` and `never_landed` are
+the only values; the default carries no marker.
+
+## For checker authors — two things you need about our format
+
+1. **Our log prose.** Write-claims in `log.md` look like
+   `* **Lesson created**: lesson <id> `. The compiler's own reconciliation
+   pass parses them with:
+
+   ```
+   /^\*\s\*\*[^*]*created[^*]*\*\*:\s+lesson\s+(\S+)/i
+   ```
+
+   Note the claim verb precedes the id.
+
+2. **Our identity scheme.** The stable id lives in each concept's frontmatter
+   `id:` key (`remember://lesson/<id>` in edge references); **filenames are
+   summary slugs and do not contain the id.** A checker that resolves claims
+   against filename stems will not resolve ours — it needs to read `id:` from
+   frontmatter. This is the stable-id-versus-path question from
+   knowledge-catalog #120 showing up as tooling.
+
+## Integrity
+
+`SHA256SUMS` covers every file under `bundle/`. Verify in a shell:
+
+```
+shasum -a 256 -c SHA256SUMS
+```
+
+## License
+
+CC0 1.0 Universal (see `LICENSE`) — same terms as the deletion conformance
+fixture this is meant to be tested alongside.

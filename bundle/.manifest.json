@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "compiledAt": "",
+  "lastFullCompile": "",
+  "lastIncrementalCompile": "",
+  "totalPages": 0,
+  "entries": {
+    "okf-conformance-fixture-001": {
+      "lessonId": "okf-conformance-fixture-001",
+      "outputPath": "facts/okf-v0-2-conformance-fixture-lesson-e-001.md",
+      "sourceHash": "4bed3c017647975e26da956cc1547779beed6ae433e2f5e78ab231040b91c8c6",
+      "compiledAt": "2026-07-30T00:22:26.039Z",
+      "summary": "OKF v0.2 conformance fixture lesson",
+      "block": "conformance",
+      "tags": [
+        "okf",
+        "conformance"
+      ],
+      "status": "compiled"
+    }
+  },
+  "stats": {
+    "totalLessons": 1,
+    "compiledLessons": 1,
+    "pendingChunks": 0,
+    "lastLintRun": ""
+  }
+}
