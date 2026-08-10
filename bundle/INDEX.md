@@ -4,10 +4,11 @@ okf_version: "0.2"
 
 # Living Memory Wiki — Index
 
-Total synthesized lessons: 1
-Last compiled: 2026-07-30T00:22:26.040Z
+Total synthesized lessons: 2
+Last compiled: 2026-08-10T17:34:16.223Z
 
 ## Top Claims
+- [[./claims/asserted-fixture-lesson-demonstrating-the-human-actor--d-003.md|Asserted fixture lesson demonstrating the human actor form]] <!-- id: okf-conformance-asserted-003 -->
 
 ## Methods
 
