@@ -8,7 +8,7 @@ can be tested against real producer output rather than prose.
 ## What this is, and is not
 
 - **Is:** the unedited output of our production emitter (private repo
-  `lexenne-remember`, compiler commit `2f7fa63`) run over a fixture lesson,
+  `lexenne-remember`, compiler commit `7cf9ab0`) run over a fixture lesson,
   two log write-claims, and one tombstone. Every byte under `bundle/` came out
   of the compiler; nothing was hand-written.
 - **Is not:** an export of our live corpus. That is a larger artifact and
@@ -20,6 +20,7 @@ can be tested against real producer output rather than prose.
 |---|---|---|
 | write-claim that landed | `bundle/log.md` → `okf-conformance-fixture-001` | resolves to the concept in `bundle/facts/` |
 | actor-class routing (OKF v0.2 section 7) | `bundle/claims/` asserted lesson vs `bundle/facts/` observed lesson | asserted emits `generated.by: human:<8-hex>` (pseudonymous, derived from session id); observed emits the process form `remember/0.2` |
+| basis mapping (#159 enum) | same two lessons | observed emits `basis: live-source`; asserted OMITS `basis` - who stood behind it travels in `generated.by`, and omission carries no negative claim |
 | write-claim that never landed | `bundle/log.md` → `okf-conformance-never-landed-999` | `never_landed` — recorded, nothing behind it |
 | deliberate removal | `bundle/tombstones.md` | `presence: removed`, reason `curation`, successor named |
 | dangling lifecycle edges | concept frontmatter `supersedes` / `contested_by` targets | ordinary §6.1 tolerance — references, not assertions |

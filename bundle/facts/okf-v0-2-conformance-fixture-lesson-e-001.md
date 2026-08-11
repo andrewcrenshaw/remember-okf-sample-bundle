@@ -7,7 +7,6 @@ generated:
   at: '2026-07-24T12:00:00.000Z'
 verified: []
 status: stable
-basis: observed
 reliability:
   confidence: established
 confidence: established
@@ -19,6 +18,7 @@ tags:
 timestamps:
   created: '2026-07-24T00:00:00.000Z'
   updated: '2026-07-24T12:00:00.000Z'
+basis: live-source
 validity:
   valid_from: '2026-07-01T00:00:00.000Z'
   valid_until: '2027-07-01T00:00:00.000Z'

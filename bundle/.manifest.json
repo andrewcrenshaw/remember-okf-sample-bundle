@@ -9,7 +9,7 @@
       "lessonId": "okf-conformance-fixture-001",
       "outputPath": "facts/okf-v0-2-conformance-fixture-lesson-e-001.md",
       "sourceHash": "4bed3c017647975e26da956cc1547779beed6ae433e2f5e78ab231040b91c8c6",
-      "compiledAt": "2026-08-10T17:34:16.221Z",
+      "compiledAt": "2026-08-11T10:24:36.335Z",
       "summary": "OKF v0.2 conformance fixture lesson",
       "block": "conformance",
       "tags": [
@@ -22,7 +22,7 @@
       "lessonId": "okf-conformance-asserted-003",
       "outputPath": "claims/asserted-fixture-lesson-demonstrating-the-human-actor--d-003.md",
       "sourceHash": "caf10b3b49e5354f7417120bbc3a2be440d1951713206474ee61e1f037956c49",
-      "compiledAt": "2026-08-10T17:34:16.222Z",
+      "compiledAt": "2026-08-11T10:24:36.336Z",
       "summary": "Asserted fixture lesson demonstrating the human actor form",
       "block": "conformance",
       "tags": [
