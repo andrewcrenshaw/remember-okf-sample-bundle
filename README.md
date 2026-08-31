@@ -8,7 +8,8 @@ can be tested against real producer output rather than prose.
 ## What this is, and is not
 
 - **Is:** the unedited output of our production emitter (private repo
-  `lexenne-remember`, compiler commit `7cf9ab0`) run over a fixture lesson,
+  `lexenne-remember`, compiler commit `40f93d2d50cd96303bf067d6bfa40dc60ce31654`)
+  run over a fixture lesson,
   two log write-claims, and one tombstone. Every byte under `bundle/` came out
   of the compiler; nothing was hand-written.
 - **Is not:** an export of our live corpus. That is a larger artifact and
@@ -19,7 +20,7 @@ can be tested against real producer output rather than prose.
 | case | where | expected reading |
 |---|---|---|
 | write-claim that landed | `bundle/log.md` → `okf-conformance-fixture-001` | resolves to the concept in `bundle/facts/` |
-| actor-class routing (OKF v0.2 section 7) | `bundle/claims/` asserted lesson vs `bundle/facts/` observed lesson | asserted emits `generated.by: human:<8-hex>` (pseudonymous, derived from session id); observed emits the process form `remember/0.2` |
+| actor-class routing (OKF v0.2 section 7) | `bundle/claims/` asserted lesson vs `bundle/facts/` observed lesson | asserted emits `generated.by: human:<8-hex>` (pseudonymous, derived from the session id when the lesson carries one, otherwise from its stable lesson id); observed emits the process form `remember/0.2` |
 | basis mapping (#159 enum) | same two lessons | observed emits `basis: live-source`; asserted OMITS `basis` - who stood behind it travels in `generated.by`, and omission carries no negative claim |
 | write-claim that never landed | `bundle/log.md` → `okf-conformance-never-landed-999` | `never_landed` — recorded, nothing behind it |
 | deliberate removal | `bundle/tombstones.md` | `presence: removed`, reason `curation`, successor named |
@@ -27,6 +28,19 @@ can be tested against real producer output rather than prose.
 
 Presence is sparse per the #207 convention: `removed` and `never_landed` are
 the only values; the default carries no marker.
+
+`bundle/tombstones.md` is the human narration of a removal. **The machine-readable
+location for absence records is `bundle/.manifest.json`**, under its `absences` key:
+every removed and never-landed concept is filed there against its stable
+`remember://lesson/<id>`, so a checker never has to parse prose. A `removed` record
+carries the tombstone `date`, the `reason`, the attributing `recorded_by`, and a
+`successor` where one exists; a `never_landed` record carries none of those, because
+nobody recorded that absence — it is inferred by reconciling `log.md` write-claims
+against the bundle. The sibling `absenceReconciliation` key states whether that
+reconciliation pass actually ran (`ok` with a `parsedCount`, `failed`, or `not_run`),
+so an empty never-landed set is never mistaken for a clean corpus that was never
+examined. `entries` and `absences` are mutually exclusive: a currently removed
+concept is excluded from `entries` and has no generated page.
 
 ## For checker authors — two things you need about our format
 

@@ -3,7 +3,7 @@ id: okf-conformance-asserted-003
 summary: Asserted fixture lesson demonstrating the human actor form
 type: claim
 generated:
-  by: human:b26589eb
+  by: human:1c8998e4
   at: '2026-08-01T00:00:00.000Z'
 verified: []
 status: stable
