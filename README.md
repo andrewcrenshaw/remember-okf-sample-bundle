@@ -8,7 +8,7 @@ can be tested against real producer output rather than prose.
 ## What this is, and is not
 
 - **Is:** the unedited output of our production emitter (private repo
-  `lexenne-remember`, compiler commit `40f93d2d50cd96303bf067d6bfa40dc60ce31654`)
+  `lexenne-remember`, compiler commit `77b283f8b2406f24bf573da21b196ea989a06847`)
   run over a fixture lesson,
   two log write-claims, and one tombstone. Every byte under `bundle/` came out
   of the compiler; nothing was hand-written.
@@ -41,6 +41,16 @@ reconciliation pass actually ran (`ok` with a `parsedCount`, `failed`, or `not_r
 so an empty never-landed set is never mistaken for a clean corpus that was never
 examined. `entries` and `absences` are mutually exclusive: a currently removed
 concept is excluded from `entries` and has no generated page.
+
+**One identifier form for the exclusivity check.** `entries` is keyed by bare lesson
+id for page addressing, but every `entries` value now carries an `id` field in the
+same `remember://lesson/<id>` form that keys `absences`. A checker asserts
+DC-F2 exclusivity by intersecting the `id` VALUES of `entries` with the `id` values
+(or keys) of `absences` — one identifier form, no normalisation step — so an empty
+intersection is a real assertion, not an accident of two disjoint key namespaces
+(knowledge-catalog #207, leesharks run 08; producer fix PCC-6668). Legacy manifests
+without the field are backfilled on load. `absenceReconciliation` also now carries
+`falseRemovalClaims` (write-claims that named a removed concept), empty here.
 
 ## For checker authors — two things you need about our format
 
