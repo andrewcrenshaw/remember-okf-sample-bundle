@@ -9,10 +9,10 @@ can be tested against real producer output rather than prose.
 
 - **Is:** the unedited output of our production emitter (private repo
   `lexenne-remember`, commit
-  `a76e00c0a84f07f382db9a33a9704ad44d0be948`, PCC-7034)
-  run over a fixture lesson,
-  two log write-claims, and one tombstone. Every byte under `bundle/` came out
-  of the compiler; nothing was hand-written.
+  `16c724382bbf8af9f59ed4e5d314fdb5a49f348b`, PCC-7096)
+  run over two fixture lessons, two log write-claims, one confirmed
+  supersession resolution, and one tombstone. Every byte under `bundle/` came
+  out of the compiler; nothing was hand-written.
 - **Is not:** an export of our live corpus. That is a larger artifact and
   separate work. This bundle proves the emission path end to end, no more.
 
@@ -21,6 +21,7 @@ can be tested against real producer output rather than prose.
 | case | where | expected reading |
 |---|---|---|
 | write-claim that landed | `bundle/log.md` → `okf-conformance-fixture-001` | resolves to the concept in `bundle/facts/` |
+| confirmed supersession (rung 3) | `bundle/log.md` → `Supersession` under `2026-07-25` | names the survivor and superseded lesson by stable id and attributes the resolution to `human:1c8998e4`, the same pseudonymous fixture human as the asserted lesson |
 | actor-class routing (OKF v0.2 section 7) | `bundle/claims/` asserted lesson vs `bundle/facts/` observed lesson | asserted emits `generated.by: human:<8-hex>` (pseudonymous, derived from the session id when the lesson carries one, otherwise from its stable lesson id); observed emits the process form `remember/0.2` |
 | basis mapping (#159 enum) | same two lessons | observed emits `basis: live-source`; asserted OMITS `basis` - who stood behind it travels in `generated.by`, and omission carries no negative claim |
 | write-claim that never landed | `bundle/log.md` → `okf-conformance-never-landed-999` | `never_landed` — recorded, nothing behind it |
