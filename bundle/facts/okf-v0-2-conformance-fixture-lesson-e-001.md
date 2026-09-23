@@ -23,7 +23,7 @@ validity:
   valid_from: '2026-07-01T00:00:00.000Z'
   valid_until: '2027-07-01T00:00:00.000Z'
 supersedes: okf-conformance-predecessor-000
-contested_by:
+contradicts:
   - okf-conformance-disputer-002
 ---
 

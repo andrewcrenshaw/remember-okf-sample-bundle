@@ -8,7 +8,8 @@ can be tested against real producer output rather than prose.
 ## What this is, and is not
 
 - **Is:** the unedited output of our production emitter (private repo
-  `lexenne-remember`, compiler commit `77b283f8b2406f24bf573da21b196ea989a06847`)
+  `lexenne-remember`, commit
+  `a76e00c0a84f07f382db9a33a9704ad44d0be948`, PCC-7034)
   run over a fixture lesson,
   two log write-claims, and one tombstone. Every byte under `bundle/` came out
   of the compiler; nothing was hand-written.
@@ -24,7 +25,7 @@ can be tested against real producer output rather than prose.
 | basis mapping (#159 enum) | same two lessons | observed emits `basis: live-source`; asserted OMITS `basis` - who stood behind it travels in `generated.by`, and omission carries no negative claim |
 | write-claim that never landed | `bundle/log.md` → `okf-conformance-never-landed-999` | `never_landed` — recorded, nothing behind it |
 | deliberate removal | `bundle/tombstones.md` | `presence: removed`, reason `curation`, successor named |
-| dangling lifecycle edges | concept frontmatter `supersedes` / `contested_by` targets | ordinary §6.1 tolerance — references, not assertions |
+| dangling lifecycle edges | concept frontmatter `supersedes` / `contradicts` targets | ordinary §6.1 tolerance — references, not assertions; `contradicts` is one-sided and no reverse key is serialized |
 
 Presence is sparse per the #207 convention: `removed` and `never_landed` are
 the only values; the default carries no marker.
