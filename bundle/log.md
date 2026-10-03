@@ -6,7 +6,7 @@
 
 ## 2026-07-25
 
-* **Supersession**: remember://lesson/okf-conformance-fixture-001 supersedes remember://lesson/okf-conformance-predecessor-000 by human:1c8998e4
+* **Supersession**: `remember://lesson/okf-conformance-fixture-001` supersedes `remember://lesson/okf-conformance-predecessor-000`. Affirmed by `human:1c8998e4`.
 
 ## 2026-07-24
 
